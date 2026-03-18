@@ -1,0 +1,43 @@
+<div class="app-wrapper">
+  <header class="app-header">
+    <h1>Gestor de Tareas con Prioridad</h1>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-number">{{ total }}</span>
+      <span class="stat-label">Total</span>
+    </div>
+    <div class="stat-item completed">
+      <span class="stat-number">{{ totalCompleted }}</span>
+      <span class="stat-label">Completadas</span>
+    </div>
+    <div class="stat-item pending">
+      <span class="stat-number">{{ totalPending }}</span>
+      <span class="stat-label">Pendientes</span>
+    </div>
+  </div>
+
+  <app-task-form (taskCreated)="onTaskCreated($event)"></app-task-form>
+
+  <div class="controls-bar">
+    <div class="control-group">
+      <span class="control-label">Filtrar:</span>
+      <button (click)="filter = 'all'"       [class.active]="filter === 'all'">Todas</button>
+      <button (click)="filter = 'completed'" [class.active]="filter === 'completed'">Completadas</button>
+      <button (click)="filter = 'pending'"   [class.active]="filter === 'pending'">Pendientes</button>
+    </div>
+    <div class="control-group">
+      <span class="control-label">Ordenar:</span>
+      <button (click)="sortBy = 'none'"     [class.active]="sortBy === 'none'">Sin orden</button>
+      <button (click)="sortBy = 'priority'" [class.active]="sortBy === 'priority'">Prioridad</button>
+      <button (click)="sortBy = 'status'"   [class.active]="sortBy === 'status'">Estado</button>
+    </div>
+  </div>
+
+  <app-task-list
+    [tasks]="filteredTasks"
+    (deleteTask)="onDeleteTask($event)"
+    (toggleTask)="onToggleTask($event)">
+  </app-task-list>
+</div>

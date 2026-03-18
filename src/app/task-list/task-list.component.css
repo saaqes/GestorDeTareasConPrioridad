@@ -1,0 +1,105 @@
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #9ca3af;
+  padding: 32px;
+  font-size: 1rem;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px dashed #d1d5db;
+}
+
+.task-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  transition: opacity 0.2s;
+}
+
+.task-card.is-completed {
+  opacity: 0.65;
+  background: #f9fafb;
+}
+
+.task-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.task-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+  flex: 1;
+}
+
+.task-title.strikethrough {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.completed-tag {
+  font-size: 0.75rem;
+  color: #10b981;
+  font-weight: 600;
+}
+
+.task-desc {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.badge-alta  { background: #ef4444; }
+.badge-media { background: #f59e0b; }
+.badge-baja  { background: #10b981; }
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-toggle,
+.btn-delete {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+
+.btn-toggle {
+  background: #ede9fe;
+  color: #4f46e5;
+}
+
+.btn-toggle:hover { opacity: 0.75; }
+
+.btn-delete {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.btn-delete:hover { opacity: 0.75; }
